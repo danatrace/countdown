@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live Session Countdown</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/display.css">
+</head>
+<body class="mode-countdown has-grid has-scan">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="fx-glow fx-glow--1" aria-hidden="true"></div>
+  <div class="fx-glow fx-glow--2" aria-hidden="true"></div>
+  <div class="fx-grid" aria-hidden="true"></div>
+  <div class="fx-scan" aria-hidden="true"></div>
+  <div class="fx-vignette" aria-hidden="true"></div>
+  <div class="fx-flash" aria-hidden="true"></div>
+
+  <div class="stage">
+    <header class="top">
+      <div class="brand">
+        <img id="brandLogo" class="brand__logo" alt="" hidden>
+        <span id="brandName" class="brand__name"></span>
+      </div>
+      <div id="eventBlock" class="event">
+        <span id="eventName" class="event__name"></span>
+        <span id="eventLoc" class="event__loc"></span>
+      </div>
+      <div id="clockBlock" class="clock">
+        <span id="clock" class="clock__time"></span>
+        <span id="clockSub" class="clock__sub"></span>
+      </div>
+    </header>
+
+    <main id="hero" class="hero">
+      <div id="heroInner" class="hero__inner">
+      <div class="status"><span class="status__dot"></span><span id="statusLabel"></span></div>
+      <h1 id="title" class="title"></h1>
+      <p id="speaker" class="speaker"></p>
+      <div id="countdown" class="countdown"></div>
+      <div id="liveBlock" class="live" hidden>
+        <div id="liveWord" class="live__word" data-text=""></div>
+        <p id="liveMsg" class="live__msg"></p>
+      </div>
+      <div id="progress" class="progress"><div id="progressBar" class="progress__bar"></div></div>
+      <p id="startsAt" class="starts-at"></p>
+      </div>
+    </main>
+
+    <section id="band" class="band">
+      <div id="upcoming" class="card upcoming">
+        <h2 id="upcomingTitle" class="card__title"></h2>
+        <ol id="upcomingList" class="upcoming__list"></ol>
+      </div>
+      <div id="booth" class="card booth">
+        <div id="boothLabel" class="booth__label"></div>
+        <div id="boothNum" class="booth__num"></div>
+        <div id="tagline" class="tagline"></div>
+        <div id="boothCta" class="booth__cta"></div>
+      </div>
+      <div id="qr" class="card qr" hidden>
+        <div id="qrCode" class="qr__code"></div>
+        <div id="qrCaption" class="qr__caption"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="ticker" class="ticker"><div id="tickerTrack" class="ticker__track"></div></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/background.js" defer></script>
+  <script src="js/display.js" defer></script>
+</body>
+</html>

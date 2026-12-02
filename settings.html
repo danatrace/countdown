@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Countdown Settings</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+  <header class="appbar">
+    <div class="appbar__title">
+      <span class="logo-dot"></span>
+      <div>
+        <h1>Countdown Control Center</h1>
+        <p>Changes save automatically and appear instantly on the display in this browser.</p>
+      </div>
+    </div>
+    <div class="appbar__actions">
+      <span id="saveState" class="save-state">Saved</span>
+      <a class="btn btn--primary" href="index.html" target="countdown-display">Open display ↗</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="forms">
+
+      <!-- ===================================================== QUICK -->
+      <section class="card card--hero">
+        <h2>Right now</h2>
+        <div id="nowStatus" class="now-status"></div>
+        <div class="quick">
+          <div class="quick__group">
+            <label class="field field--inline"><span>Start next session in</span>
+              <input id="quickMin" type="number" min="0" max="999" value="10"> <em>min</em></label>
+            <button id="quickStart" class="btn btn--primary" type="button">Set</button>
+          </div>
+          <div class="quick__group">
+            <span class="muted">Running late?</span>
+            <button class="btn" type="button" data-shift="-5">−5 min</button>
+            <button class="btn" type="button" data-shift="5">+5 min</button>
+            <button class="btn" type="button" data-shift="15">+15 min</button>
+          </div>
+        </div>
+        <p class="hint">Shifting moves every upcoming session. “Set” retimes the next upcoming session (or creates one).</p>
+      </section>
+
+      <!-- ===================================================== SESSIONS -->
+      <section class="card">
+        <div class="card__head">
+          <h2>Presentations</h2>
+          <div class="btn-row">
+            <button id="sortSessions" class="btn btn--ghost" type="button">Sort by time</button>
+            <button id="removePast" class="btn btn--ghost" type="button">Remove finished</button>
+            <button id="addSession" class="btn btn--primary" type="button">+ Add presentation</button>
+          </div>
+        </div>
+        <div class="grid grid--2">
+          <label class="field"><span>Time zone for the schedule</span>
+            <input id="tzInput" type="text" list="tzList" data-key="timezone" placeholder="America/Los_Angeles" spellcheck="false">
+            <datalist id="tzList"></datalist>
+            <small id="tzHint" class="hint"></small>
+          </label>
+        </div>
+        <div class="sessions-head" aria-hidden="true">
+          <span></span><span>Title</span><span>Speaker</span><span>Start</span><span>Length</span><span></span>
+        </div>
+        <div id="sessions" class="sessions"></div>
+        <p id="noSessions" class="empty" hidden>No presentations yet. Add one to start the countdown.</p>
+        <p class="hint">Length is how long the “Live now” screen stays up. Set it to 0 to skip straight to the next countdown.</p>
+      </section>
+
+      <!-- ===================================================== BRANDING -->
+      <section class="card">
+        <h2>Event &amp; branding</h2>
+        <div class="grid grid--2">
+          <label class="field"><span>Brand name</span><input type="text" data-key="brand.name"></label>
+          <label class="field"><span>Logo image URL <em>(optional)</em></span><input type="url" data-key="brand.logoUrl" placeholder="https://… or images/logo.svg"></label>
+          <label class="check"><input type="checkbox" data-key="brand.showName"><span>Show brand name</span></label>
+          <span></span>
+          <label class="field field--wide"><span>Event name</span><input type="text" data-key="event.name"></label>
+          <label class="field"><span>Location</span><input type="text" data-key="event.location"></label>
+          <label class="check"><input type="checkbox" data-key="event.show"><span>Show event header</span></label>
+        </div>
+        <h3>Booth panel</h3>
+        <div class="grid grid--2">
+          <label class="field"><span>Label</span><input type="text" data-key="booth.label"></label>
+          <label class="field"><span>Booth number</span><input type="text" data-key="booth.number" placeholder="e.g. 427"></label>
+          <label class="field field--wide"><span>Call to action</span><input type="text" data-key="booth.cta"></label>
+          <label class="check"><input type="checkbox" data-key="booth.show"><span>Show booth panel</span></label>
+        </div>
+        <h3>QR code</h3>
+        <div class="grid grid--2">
+          <label class="field"><span>Link</span><input type="url" data-key="qr.url"></label>
+          <label class="field"><span>Caption</span><input type="text" data-key="qr.caption"></label>
+          <label class="check"><input type="checkbox" data-key="qr.show"><span>Show QR code</span></label>
+        </div>
+      </section>
+
+      <!-- ===================================================== TEXT -->
+      <section class="card">
+        <h2>Messages &amp; labels</h2>
+        <div class="grid grid--2">
+          <label class="field"><span>Countdown badge</span><input type="text" data-key="text.nextLabel"></label>
+          <label class="field"><span>“Starts at” prefix</span><input type="text" data-key="text.startsAtPrefix"></label>
+          <label class="field"><span>Live badge &amp; headline</span><input type="text" data-key="text.liveLabel"></label>
+          <label class="field"><span>“Until” prefix (live)</span><input type="text" data-key="text.liveUntilPrefix"></label>
+          <label class="field field--wide"><span>Live message</span><input type="text" data-key="text.liveMessage"></label>
+          <label class="field"><span>Upcoming list heading</span><input type="text" data-key="text.upcomingTitle"></label>
+          <span></span>
+          <label class="field"><span>After last session: headline</span><input type="text" data-key="text.doneTitle"></label>
+          <label class="field"><span>After last session: message</span><input type="text" data-key="text.doneMessage"></label>
+        </div>
+        <h3>Countdown unit labels</h3>
+        <div class="grid grid--4">
+          <label class="field"><span>Days</span><input type="text" data-key="text.labelDays"></label>
+          <label class="field"><span>Hours</span><input type="text" data-key="text.labelHours"></label>
+          <label class="field"><span>Minutes</span><input type="text" data-key="text.labelMinutes"></label>
+          <label class="field"><span>Seconds</span><input type="text" data-key="text.labelSeconds"></label>
+        </div>
+        <h3>Rotating taglines</h3>
+        <div class="grid grid--2">
+          <label class="field field--wide"><span>One per line</span><textarea rows="4" data-key="taglines" data-type="lines"></textarea></label>
+          <label class="field"><span>Seconds per tagline <output data-for="display.taglineSeconds"></output></span>
+            <input type="range" min="2" max="20" step="1" data-key="display.taglineSeconds"></label>
+        </div>
+      </section>
+
+      <!-- ===================================================== TICKER -->
+      <section class="card">
+        <h2>Bottom ticker</h2>
+        <div class="grid grid--2">
+          <label class="field field--wide"><span>Messages, one per line</span><textarea rows="3" data-key="ticker.messages" data-type="lines"></textarea></label>
+          <label class="field"><span>Speed <output data-for="ticker.speed"></output></span>
+            <input type="range" min="20" max="200" step="5" data-key="ticker.speed"></label>
+          <div class="checks">
+            <label class="check"><input type="checkbox" data-key="ticker.show"><span>Show ticker</span></label>
+            <label class="check"><input type="checkbox" data-key="ticker.includeSessions"><span>Include upcoming sessions</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== LOOK -->
+      <section class="card">
+        <div class="card__head">
+          <h2>Look &amp; feel</h2>
+          <div id="presets" class="btn-row"></div>
+        </div>
+        <div class="grid grid--5">
+          <label class="field color"><span>Primary</span><input type="color" data-key="theme.primary"></label>
+          <label class="field color"><span>Secondary</span><input type="color" data-key="theme.secondary"></label>
+          <label class="field color"><span>Accent</span><input type="color" data-key="theme.accent"></label>
+          <label class="field color"><span>Final / Live</span><input type="color" data-key="theme.alert"></label>
+          <label class="field color"><span>Background</span><input type="color" data-key="theme.background"></label>
+        </div>
+        <div class="grid grid--2">
+          <label class="field"><span>Background animation</span>
+            <select data-key="theme.effect">
+              <option value="network">Topology network</option>
+              <option value="rain">Data rain</option>
+              <option value="none">None</option>
+            </select></label>
+          <label class="field"><span>Animation density <output data-for="theme.particles"></output></span>
+            <input type="range" min="0.2" max="3" step="0.1" data-key="theme.particles"></label>
+          <label class="field"><span>Glow intensity <output data-for="theme.glow"></output></span>
+            <input type="range" min="0" max="2" step="0.1" data-key="theme.glow"></label>
+          <label class="field"><span>Countdown size <output data-for="theme.digitScale"></output></span>
+            <input type="range" min="0.5" max="1.6" step="0.05" data-key="theme.digitScale"></label>
+          <label class="field"><span>Digit font</span>
+            <select data-key="theme.displayFont">
+              <option>Orbitron</option><option>JetBrains Mono</option><option>Chakra Petch</option><option>Rajdhani</option><option>Space Grotesk</option>
+            </select></label>
+          <label class="field"><span>Text font</span>
+            <select data-key="theme.bodyFont">
+              <option>Chakra Petch</option><option>Space Grotesk</option><option>Rajdhani</option><option>JetBrains Mono</option><option>Orbitron</option>
+            </select></label>
+          <label class="check"><input type="checkbox" data-key="theme.gridFloor"><span>Perspective grid floor</span></label>
+          <label class="check"><input type="checkbox" data-key="theme.scanlines"><span>Scanlines</span></label>
+        </div>
+      </section>
+
+      <!-- ===================================================== DISPLAY -->
+      <section class="card">
+        <h2>Display options</h2>
+        <div class="grid grid--2">
+          <div class="checks">
+            <label class="check"><input type="checkbox" data-key="display.showSeconds"><span>Show seconds</span></label>
+            <label class="check"><input type="checkbox" data-key="display.showProgress"><span>Show progress bar</span></label>
+            <label class="check"><input type="checkbox" data-key="display.showStartsAt"><span>Show start time</span></label>
+            <label class="check"><input type="checkbox" data-key="display.showLive"><span>Show “Live now” during sessions</span></label>
+          </div>
+          <div class="checks">
+            <label class="check"><input type="checkbox" data-key="display.showClock"><span>Show clock</span></label>
+            <label class="check"><input type="checkbox" data-key="display.clock24h"><span>24-hour time</span></label>
+            <label class="check"><input type="checkbox" data-key="display.showUpcoming"><span>Show upcoming list</span></label>
+            <label class="check"><input type="checkbox" data-key="display.hideCursor"><span>Hide mouse cursor when idle</span></label>
+          </div>
+          <label class="field"><span>Upcoming sessions shown <output data-for="display.upcomingCount"></output></span>
+            <input type="range" min="1" max="6" step="1" data-key="display.upcomingCount"></label>
+          <label class="field"><span>Red “final countdown” from (seconds, 0 = off) <output data-for="display.finalCountdownSeconds"></output></span>
+            <input type="range" min="0" max="300" step="10" data-key="display.finalCountdownSeconds"></label>
+        </div>
+      </section>
+
+      <!-- ===================================================== DATA -->
+      <section class="card">
+        <h2>Move settings to another screen</h2>
+        <p class="hint">Settings live in this browser only. To set up a different device, open this link on it, or export a file and import it there.</p>
+        <div class="share">
+          <input id="shareLink" type="text" readonly>
+          <button id="copyLink" class="btn btn--primary" type="button">Copy display link</button>
+        </div>
+        <div class="btn-row">
+          <button id="exportBtn" class="btn" type="button">Export JSON</button>
+          <label class="btn" for="importFile">Import JSON</label>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+          <button id="resetBtn" class="btn btn--danger" type="button">Reset everything</button>
+        </div>
+        <p id="dataMsg" class="hint"></p>
+      </section>
+
+      <p class="footer-hint">On the display: <kbd>F</kbd> or double-click for fullscreen · <kbd>S</kbd> opens this page.</p>
+    </div>
+
+    <!-- ===================================================== PREVIEW -->
+    <aside class="preview">
+      <div class="preview__head">
+        <h2>Live preview</h2>
+        <label class="check check--small"><input id="previewToggle" type="checkbox" checked><span>Show</span></label>
+      </div>
+      <div id="previewFrameWrap" class="preview__frame">
+        <iframe id="previewFrame" title="Display preview" src="index.html?preview" tabindex="-1"></iframe>
+      </div>
+    </aside>
+  </div>
+
+  <template id="sessionTpl">
+    <div class="session">
+      <span class="badge"></span>
+      <input class="s-title" type="text" placeholder="Presentation title" aria-label="Title">
+      <input class="s-speaker" type="text" placeholder="Speaker (optional)" aria-label="Speaker">
+      <input class="s-start" type="datetime-local" aria-label="Start time">
+      <label class="s-dur"><input type="number" min="0" max="600" step="5" aria-label="Length in minutes"><em>min</em></label>
+      <div class="s-actions">
+        <button type="button" class="icon-btn" data-act="dup" title="Duplicate">⧉</button>
+        <button type="button" class="icon-btn icon-btn--danger" data-act="del" title="Delete">✕</button>
+      </div>
+    </div>
+  </template>
+
+  <script src="js/common.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
